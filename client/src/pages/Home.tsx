@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'wouter';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { StageCard } from '../components/StageCard';
 import { stages } from '../fixtures';
-import { MapPin, Compass, Users, Landmark } from 'lucide-react';
+import { MapPin, Compass, Users, Landmark, Download } from 'lucide-react';
 
 interface HomeProps {
   language: 'ar' | 'en';
@@ -14,13 +14,14 @@ interface HomeProps {
 export default function Home({ language = 'ar', onLanguageChange = () => {} }: HomeProps) {
   const isArabic = language === 'ar';
   const dir = isArabic ? 'rtl' : 'ltr';
-  const [currentStage] = useState(1);
+  const currentStage = 1;
 
   const content = isArabic ? {
     title: 'على خطاه',
     subtitle: 'مسار الهجرة النبوية',
     description: 'تجربة تفاعلية غامرة تحكي قصة الهجرة من غار ثور إلى مسجد قباء',
     cta: 'ابدأ الرحلة',
+    brochure: 'تحميل البروشور',
     stats: {
       distance: 'المسافة الكلية',
       days: 'مدة الرحلة',
@@ -28,7 +29,7 @@ export default function Home({ language = 'ar', onLanguageChange = () => {} }: H
       stops: 'محطات المبيت'
     },
     journey: 'المسار التفاعلي',
-    journeyDesc: 'اتبع خطوات النبي ﷺ عبر 8 محطات تاريخية مع ألغاز تفاعلية وتأملات روحية',
+    journeyDesc: 'اتبع خطوات النبي ﷽عبر 8 محطات تاريخية مع ألغاز تفاعلية وتأملات روحية',
     about: 'عن المشروع',
     aboutDesc: 'على خطاه هو مشروع تفاعلي يهدف إلى إحياء ذكرى الهجرة النبوية من خلال تجربة رقمية غامرة تجمع بين التاريخ والروحانية والتكنولوجيا الحديثة.',
   } : {
@@ -36,6 +37,7 @@ export default function Home({ language = 'ar', onLanguageChange = () => {} }: H
     subtitle: 'The Hijra Path',
     description: 'An immersive interactive experience that tells the story of the Hijra from Cave of Thawr to Masjid Quba',
     cta: 'Start Journey',
+    brochure: 'Download Brochure',
     stats: {
       distance: 'Total Distance',
       days: 'Journey Duration',
@@ -96,9 +98,12 @@ export default function Home({ language = 'ar', onLanguageChange = () => {} }: H
                 {content.cta}
               </a>
             </Link>
-            <button className="px-8 py-4 border-2 border-amber-600 text-amber-600 hover:bg-amber-600/10 font-bold rounded-lg transition-all duration-300">
-              {isArabic ? 'اعرف المزيد' : 'Learn More'}
-            </button>
+            <Link href="/brochure">
+              <a className="flex items-center justify-center gap-2 px-8 py-4 border-2 border-amber-600 text-amber-600 hover:bg-amber-600/10 font-bold rounded-lg transition-all duration-300">
+                <Download size={20} />
+                {isArabic ? 'تحميل البروشور' : 'Download Brochure'}
+              </a>
+            </Link>
           </div>
 
           {/* الإحصائيات */}

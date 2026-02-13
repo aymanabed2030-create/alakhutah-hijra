@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'wouter';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, Download } from 'lucide-react';
 
 interface HeaderProps {
   language: 'ar' | 'en';
@@ -18,12 +18,14 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
     { label: 'المسار', path: '/journey' },
     { label: 'المعالم', path: '/landmarks' },
     { label: 'التجارب', path: '/experiences' },
+    { label: 'البروشور', path: '/brochure' },
     { label: 'حول', path: '/about' },
   ] : [
     { label: 'Home', path: '/' },
     { label: 'Journey', path: '/journey' },
     { label: 'Landmarks', path: '/landmarks' },
     { label: 'Experiences', path: '/experiences' },
+    { label: 'Brochure', path: '/brochure' },
     { label: 'About', path: '/about' },
   ];
 
@@ -66,6 +68,14 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
 
           {/* الأزرار */}
           <div className="flex items-center gap-3">
+            {/* زر تحميل البروشور */}
+            <Link href="/brochure">
+              <a className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-medium transition-all duration-300 hover:shadow-lg hover:shadow-amber-600/50">
+                <Download size={16} />
+                <span>{isArabic ? 'البروشور' : 'Brochure'}</span>
+              </a>
+            </Link>
+
             {/* زر تبديل اللغة */}
             <button
               onClick={() => onLanguageChange(isArabic ? 'en' : 'ar')}
