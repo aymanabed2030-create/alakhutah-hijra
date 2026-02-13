@@ -5,6 +5,12 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Journey from "./pages/Journey";
+import StageDetail from "./pages/StageDetail";
+import Landmarks from "./pages/Landmarks";
+import Experiences from "./pages/Experiences";
+import Brochure from "./pages/Brochure";
+import { AIGuide } from "./components/AIGuide";
 import { useState } from "react";
 
 function Router() {
@@ -14,6 +20,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={() => <Home language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/journey" component={() => <Journey language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/stage/:id" component={() => <StageDetail language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/landmarks" component={() => <Landmarks language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/experiences" component={() => <Experiences language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/brochure" component={() => <Brochure language={language} onLanguageChange={setLanguage} />} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -27,6 +38,8 @@ function Router() {
 // - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
 
 function App() {
+  const [language] = useState<'ar' | 'en'>('ar');
+
   return (
     <ErrorBoundary>
       <ThemeProvider
@@ -36,6 +49,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <AIGuide language={language} />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

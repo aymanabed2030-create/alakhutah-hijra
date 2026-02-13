@@ -15,16 +15,16 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
 
   const navigationItems = isArabic ? [
     { label: 'الرئيسية', path: '/' },
-    { label: 'المسار التفاعلي', path: '/journey' },
-    { label: 'المعالم التاريخية', path: '/landmarks' },
+    { label: 'المسار', path: '/journey' },
+    { label: 'المعالم', path: '/landmarks' },
     { label: 'التجارب', path: '/experiences' },
-    { label: 'حول المشروع', path: '/about' },
+    { label: 'البروشور', path: '/brochure' },
   ] : [
     { label: 'Home', path: '/' },
-    { label: 'Interactive Journey', path: '/journey' },
-    { label: 'Historical Sites', path: '/landmarks' },
+    { label: 'Journey', path: '/journey' },
+    { label: 'Landmarks', path: '/landmarks' },
     { label: 'Experiences', path: '/experiences' },
-    { label: 'About', path: '/about' },
+    { label: 'Brochure', path: '/brochure' },
   ];
 
   return (
