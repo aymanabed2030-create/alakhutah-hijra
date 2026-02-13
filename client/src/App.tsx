@@ -13,11 +13,15 @@ import Brochure from "./pages/Brochure";
 import About from "./pages/About";
 import Certificate from "./pages/Certificate";
 import { AIGuide } from "./components/AIGuide";
+import { ARViewer } from "./components/ARViewer";
+import { SpecialModes } from "./components/SpecialModes";
 import { updateMetaTags } from "./lib/seo";
 import { useState, useEffect } from "react";
 
 function Router() {
   const [language, setLanguage] = useState<'ar' | 'en'>('ar');
+  const [currentMode, setCurrentMode] = useState<'night' | 'kids' | 'advanced' | null>(null);
+  const [showAR, setShowAR] = useState(false);
 
   useEffect(() => {
     updateMetaTags(language);
@@ -48,6 +52,8 @@ function Router() {
 
 function App() {
   const [language] = useState<'ar' | 'en'>('ar');
+  const [currentMode, setCurrentMode] = useState<'night' | 'kids' | 'advanced' | null>(null);
+  const [showAR, setShowAR] = useState(false);
 
   useEffect(() => {
     updateMetaTags(language);
@@ -63,6 +69,15 @@ function App() {
           <Toaster />
           <Router />
           <AIGuide language={language} />
+          <SpecialModes language={language} onModeSelect={setCurrentMode} />
+          {showAR && (
+            <ARViewer
+              stageId="1"
+              stageName={language === 'ar' ? 'غار ثور' : 'Cave of Thawr'}
+              language={language}
+              onClose={() => setShowAR(false)}
+            />
+          )}
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>
