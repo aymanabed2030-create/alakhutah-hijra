@@ -12,10 +12,15 @@ import Experiences from "./pages/Experiences";
 import Brochure from "./pages/Brochure";
 import About from "./pages/About";
 import { AIGuide } from "./components/AIGuide";
-import { useState } from "react";
+import { updateMetaTags } from "./lib/seo";
+import { useState, useEffect } from "react";
 
 function Router() {
   const [language, setLanguage] = useState<'ar' | 'en'>('ar');
+
+  useEffect(() => {
+    updateMetaTags(language);
+  }, [language]);
 
   // make sure to consider if you need authentication for certain routes
   return (
@@ -41,6 +46,10 @@ function Router() {
 
 function App() {
   const [language] = useState<'ar' | 'en'>('ar');
+
+  useEffect(() => {
+    updateMetaTags(language);
+  }, [language]);
 
   return (
     <ErrorBoundary>
