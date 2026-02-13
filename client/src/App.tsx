@@ -11,6 +11,7 @@ import Landmarks from "./pages/Landmarks";
 import Experiences from "./pages/Experiences";
 import Brochure from "./pages/Brochure";
 import About from "./pages/About";
+import Certificate from "./pages/Certificate";
 import { AIGuide } from "./components/AIGuide";
 import { updateMetaTags } from "./lib/seo";
 import { useState, useEffect } from "react";
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/experiences" component={() => <Experiences language={language} onLanguageChange={setLanguage} />} />
       <Route path="/brochure" component={() => <Brochure language={language} onLanguageChange={setLanguage} />} />
       <Route path="/about" component={() => <About language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/certificate" component={() => <Certificate language={language} onLanguageChange={setLanguage} />} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
