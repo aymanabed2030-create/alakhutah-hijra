@@ -18,13 +18,13 @@ export const Header: React.FC<HeaderProps> = ({ language, onLanguageChange }) =>
     { label: 'المسار', path: '/journey' },
     { label: 'المعالم', path: '/landmarks' },
     { label: 'التجارب', path: '/experiences' },
-    { label: 'البروشور', path: '/brochure' },
+    { label: 'حول', path: '/about' },
   ] : [
     { label: 'Home', path: '/' },
     { label: 'Journey', path: '/journey' },
     { label: 'Landmarks', path: '/landmarks' },
     { label: 'Experiences', path: '/experiences' },
-    { label: 'Brochure', path: '/brochure' },
+    { label: 'About', path: '/about' },
   ];
 
   return (

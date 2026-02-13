@@ -10,6 +10,7 @@ import StageDetail from "./pages/StageDetail";
 import Landmarks from "./pages/Landmarks";
 import Experiences from "./pages/Experiences";
 import Brochure from "./pages/Brochure";
+import About from "./pages/About";
 import { AIGuide } from "./components/AIGuide";
 import { useState } from "react";
 
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/landmarks" component={() => <Landmarks language={language} onLanguageChange={setLanguage} />} />
       <Route path="/experiences" component={() => <Experiences language={language} onLanguageChange={setLanguage} />} />
       <Route path="/brochure" component={() => <Brochure language={language} onLanguageChange={setLanguage} />} />
+      <Route path="/about" component={() => <About language={language} onLanguageChange={setLanguage} />} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
