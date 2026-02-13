@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, Mic, Volume2, X, Send, Loader2 } from 'lucide-react';
+import { MessageCircle, Mic, Volume2, X, Send, Loader2, Lightbulb } from 'lucide-react';
+import { trpc } from '../lib/trpc';
 
 interface AIGuideProps {
   stageId?: string;
@@ -19,10 +20,15 @@ export const AIGuide: React.FC<AIGuideProps> = ({ stageId, language }) => {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
 
   const isArabic = language === 'ar';
+
+  // tRPC mutations
+  const chatMutation = trpc.ai.chat.useMutation();
+  const hintMutation = trpc.ai.generatePuzzleHint.useMutation();
 
   const guideName = isArabic ? 'مرشد الرحلة' : 'Journey Guide';
   const placeholder = isArabic ? 'اسأل المرشد...' : 'Ask the guide...';
@@ -66,19 +72,37 @@ export const AIGuide: React.FC<AIGuideProps> = ({ stageId, language }) => {
     setInputValue('');
     setIsLoading(true);
 
-    // Simulate AI response (في الواقع، ستتصل بـ API)
-    setTimeout(() => {
-      const assistantMessage: Message = {
+    try {
+      const response = await chatMutation.mutateAsync({
+        message: inputValue,
+        stageId,
+        language,
+      });
+
+      if (response.success) {
+        const content = typeof response.message === 'string' ? response.message : '';
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: 'assistant',
+          content,
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, assistantMessage]);
+      }
+    } catch (error) {
+      console.error('Chat error:', error);
+      const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
         content: isArabic 
-          ? 'شكراً على سؤالك! هذه محطة تاريخية مهمة في مسار الهجرة النبوية. دعني أخبرك بمزيد من التفاصيل...'
-          : 'Thank you for your question! This is an important historical station on the Prophet\'s Hijra journey. Let me tell you more...',
+          ? 'عذراً، حدث خطأ في الاتصال. يرجى المحاولة لاحقاً.'
+          : 'Sorry, there was an error. Please try again later.',
         timestamp: new Date(),
       };
-      setMessages(prev => [...prev, assistantMessage]);
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleStartListening = () => {
@@ -94,18 +118,51 @@ export const AIGuide: React.FC<AIGuideProps> = ({ stageId, language }) => {
     window.speechSynthesis.speak(utterance);
   };
 
+  const handleGetHint = async () => {
+    setShowHint(true);
+    setIsLoading(true);
+
+    try {
+      const response = await hintMutation.mutateAsync({
+        puzzleQuestion: isArabic 
+          ? 'حل اللغز التاريخي'
+          : 'Solve the historical puzzle',
+        language,
+      });
+
+      if (response.success) {
+        const hintMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: 'assistant',
+          content: `💡 ${response.hint}`,
+          timestamp: new Date(),
+        };
+        setMessages(prev => [...prev, hintMessage]);
+      }
+    } catch (error) {
+      console.error('Hint error:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <>
       {/* زر المرشد العائم */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-8 right-8 z-40 w-16 h-16 bg-gradient-to-br from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 rounded-full flex items-center justify-center shadow-lg shadow-amber-600/50 transition-all duration-300 hover:scale-110"
+        className="fixed bottom-8 right-8 z-40 w-16 h-16 bg-gradient-to-br from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 rounded-full flex items-center justify-center shadow-lg shadow-amber-600/50 transition-all duration-300 hover:scale-110 group"
         title={guideName}
       >
         {isOpen ? (
           <X size={24} className="text-white" />
         ) : (
-          <MessageCircle size={24} className="text-white" />
+          <>
+            <MessageCircle size={24} className="text-white group-hover:animate-bounce" />
+            <span className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold animate-pulse">
+              !
+            </span>
+          </>
         )}
       </button>
 
@@ -115,7 +172,7 @@ export const AIGuide: React.FC<AIGuideProps> = ({ stageId, language }) => {
           {/* الرأس */}
           <div className="bg-gradient-to-r from-amber-600 to-amber-700 p-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center animate-pulse">
                 <MessageCircle size={20} className="text-white" />
               </div>
               <div>
@@ -206,7 +263,7 @@ export const AIGuide: React.FC<AIGuideProps> = ({ stageId, language }) => {
               </button>
             </div>
 
-            {/* أزرار الصوت */}
+            {/* أزرار الصوت والتلميحات */}
             <div className="flex gap-2">
               <button
                 onClick={handleStartListening}
@@ -219,6 +276,14 @@ export const AIGuide: React.FC<AIGuideProps> = ({ stageId, language }) => {
               >
                 <Mic size={16} />
                 {isArabic ? 'تحدث' : 'Speak'}
+              </button>
+              <button
+                onClick={handleGetHint}
+                disabled={isLoading}
+                className="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-slate-700 text-gray-300 hover:bg-slate-600 transition-colors text-sm font-medium"
+              >
+                <Lightbulb size={16} />
+                {isArabic ? 'تلميح' : 'Hint'}
               </button>
             </div>
           </div>
