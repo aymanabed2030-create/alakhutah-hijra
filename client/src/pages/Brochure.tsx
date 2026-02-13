@@ -18,9 +18,9 @@ export default function Brochure({ language = 'ar', onLanguageChange = () => {} 
     description: 'دليل كامل يحتوي على معلومات تفصيلية عن مسار الهجرة والمحطات التاريخية',
     downloadBtn: 'تحميل البروشور',
     shareBtn: 'شارك',
-    fileSize: 'حجم الملف: 2.5 MB',
+    fileSize: 'حجم الملف: 1.4 MB',
     format: 'صيغة: PDF',
-    pages: 'عدد الصفحات: 32',
+    pages: 'عدد الصفحات: متعدد',
     includes: 'يتضمن البروشور:',
     features: [
       'خريطة تفاعلية للمسار',
@@ -38,9 +38,9 @@ export default function Brochure({ language = 'ar', onLanguageChange = () => {} 
     description: 'A complete guide with detailed information about the Hijra route and historical stations',
     downloadBtn: 'Download Brochure',
     shareBtn: 'Share',
-    fileSize: 'File Size: 2.5 MB',
+    fileSize: 'File Size: 1.4 MB',
     format: 'Format: PDF',
-    pages: 'Pages: 32',
+    pages: 'Pages: Multiple',
     includes: 'The brochure includes:',
     features: [
       'Interactive route map',
@@ -55,13 +55,32 @@ export default function Brochure({ language = 'ar', onLanguageChange = () => {} 
   };
 
   const handleDownload = () => {
-    // في الواقع، ستقوم بتحميل الملف من الخادم
+    // تحميل البروشور من الملف الثابت
     const link = document.createElement('a');
     link.href = '/alakhutah-brochure.pdf';
     link.download = 'alakhutah-brochure.pdf';
+    link.target = '_blank';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: isArabic ? 'البروشور الرسمي - على خطاه' : 'Official Brochure - Ala Khutah',
+          text: isArabic ? 'حمل دليل الهجرة النبوية الشامل' : 'Download the comprehensive Hijra guide',
+          url: window.location.href,
+        });
+      } catch (err) {
+        console.log('Share failed:', err);
+      }
+    } else {
+      // Fallback: نسخ الرابط
+      navigator.clipboard.writeText(window.location.href);
+      alert(isArabic ? 'تم نسخ الرابط' : 'Link copied');
+    }
   };
 
   return (
@@ -132,7 +151,10 @@ export default function Brochure({ language = 'ar', onLanguageChange = () => {} 
                   <Download size={20} />
                   {content.downloadBtn}
                 </button>
-                <button className="flex items-center justify-center gap-2 px-8 py-4 border-2 border-amber-600 text-amber-600 hover:bg-amber-600/10 font-bold rounded-lg transition-all duration-300">
+                <button
+                  onClick={handleShare}
+                  className="flex items-center justify-center gap-2 px-8 py-4 border-2 border-amber-600 text-amber-600 hover:bg-amber-600/10 font-bold rounded-lg transition-all duration-300"
+                >
                   <Share2 size={20} />
                   {content.shareBtn}
                 </button>
