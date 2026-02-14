@@ -81,9 +81,9 @@ export const stages: Stage[] = [
     order: 2,
     distanceFromPrevious: 50,
     descriptionAr:
-      "عسفان هي محطة على طريق الهجرة تقع بين مكة والمدينة. اختار النبي ﷺ هذا الطريق غير المعتاد لتجنب طرق قريش المعروفة. كانت هذه المحطة مكاناً للراحة والتزود بالماء.",
+      "وادي عسفان هي محطة على طريق الهجرة تقع بين مكة والمدينة. اختار النبي ﷺ هذا الطريق غير المعتاد لتجنب طرق قريش المعروفة. كانت هذه المحطة مكاناً للراحة والتزود بالماء.",
     descriptionEn:
-      "Asfan is a stop on the Hijra route between Mecca and Medina. The Prophet ﷺ chose this unconventional path to avoid Quraysh's known routes. This station served as a place of rest and water supply.",
+      "Wadi Asfan is a stop on the Hijra route between Mecca and Medina. The Prophet ﷺ chose this unconventional path to avoid Quraysh's known routes. This station served as a place of rest and water supply.",
     spiritualReflectionAr:
       "الحكمة في الاختيار، التخطيط الدقيق، عدم الاستعجال. الله يوفق الحكماء الذين يفكرون قبل أن يتحركوا. كل خطوة محسوبة، كل قرار مدروس.",
     spiritualReflectionEn:
@@ -93,7 +93,7 @@ export const stages: Stage[] = [
     longitude: 39.8,
     dayNumber: 1,
     historicalContext:
-      "كانت عسفان نقطة تجمع مهمة على طريق التجارة القديمة، مما جعلها موقعاً استراتيجياً معروفاً",
+      "كان وادي عسفان نقطة تجمع مهمة على طريق التجارة القديمة، مما جعله موقعاً استراتيجياً معروفاً",
   },
   {
     id: "umm-maabad",
